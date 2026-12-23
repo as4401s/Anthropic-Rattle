@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev granted : ℕ → ℕ → ℕ → ℕ
+granted prompt wanted limit =
+  cond (ltb wanted (limit - prompt)) wanted (limit - prompt)
+
+fits : (prompt wanted limit : ℕ)
+  → prompt + granted prompt wanted limit ≤ limit
+fits prompt wanted limit = grind

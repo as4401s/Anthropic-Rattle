@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌/◌, ◌<◌
+
+halves-fit : (a b : ℕ) → a < 256 → b < 256 → a / 2 + b / 2 < 256
+halves-fit a b a-byte b-byte = omega

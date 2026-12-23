@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+
+grows : (n : ℕ) → n ≤ n + 1
+grows n = omega

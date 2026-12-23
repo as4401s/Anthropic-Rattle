@@ -1,0 +1,24 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.Logic use ◌⊎◌
+from std.Path use ◌≡◌
+
+abbrev granted : ℕ → ℕ → ℕ → ℕ
+granted prompt wanted limit =
+  cond (ltb wanted (limit - prompt)) wanted (limit - prompt)
+
+-- The third promise: the full wish, or a full window.
+full-or-filled : (prompt wanted limit : ℕ)
+  → prompt ≤ limit
+  → (granted prompt wanted limit ≡ wanted)
+  ⊎ (prompt + granted prompt wanted limit ≡ limit)
+full-or-filled prompt wanted limit room = grind
+
+-- The three promises leave a single right answer.
+only-answer : (prompt wanted limit r : ℕ) → prompt ≤ limit
+  → prompt + r ≤ limit
+  → r ≤ wanted
+  → (r ≡ wanted) ⊎ (prompt + r ≡ limit)
+  → r ≡ granted prompt wanted limit
+only-answer prompt wanted limit r room fits at-most full = grind

@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌
+
+fits-a-byte : (a b : ℕ) → a + b < 256
+fits-a-byte a b = omega

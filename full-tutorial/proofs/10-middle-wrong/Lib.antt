@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌, ◌<◌, ◌^◌
+
+sum-fits : (low high : ℕ) → low ≤ high
+  → high < 2 ^ 32 → low + high < 2 ^ 32
+sum-fits low high in-order fits = omega

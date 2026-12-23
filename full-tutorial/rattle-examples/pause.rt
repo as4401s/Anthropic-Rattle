@@ -1,0 +1,4 @@
+#[derive(Drop)]
+struct Pause {
+    is_over: bool,
+}

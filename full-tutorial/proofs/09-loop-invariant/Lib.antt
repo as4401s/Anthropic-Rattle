@@ -1,0 +1,29 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from native.Bool use ltb
+from native.List use length
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+abbrev above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) = cond (ltb limit x) 1 0 + above limit rest
+
+abbrev Invariant : ℕ → List ℕ → ℕ → List ℕ → Type 0
+Invariant limit all count left =
+  (count + above limit left ≡ above limit all)
+  × (count + length left ≤ length all)
+
+starts : (limit : ℕ) (all : List ℕ)
+  → Invariant limit all 0 all
+starts limit all = grind
+
+keeps : (limit count x : ℕ) (all rest : List ℕ)
+  → Invariant limit all count (x ∷ rest)
+  → Invariant limit all (count + cond (ltb limit x) 1 0) rest
+keeps limit count x all rest before = grind
+
+finishes : (limit count : ℕ) (all : List ℕ)
+  → Invariant limit all count []
+  → count ≡ above limit all
+finishes limit count all at-end = grind

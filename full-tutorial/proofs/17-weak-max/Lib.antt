@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+
+abbrev always-255 : ℕ → ℕ → ℕ
+always-255 x y = 255
+
+weak : (x y : ℕ) → x ≤ 255 → x ≤ always-255 x y
+weak x y byte = omega

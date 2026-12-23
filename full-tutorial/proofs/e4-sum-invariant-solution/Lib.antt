@@ -1,0 +1,22 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+abbrev sum : List ℕ → ℕ
+sum [] = 0
+sum (x ∷ rest) = x + sum rest
+
+abbrev Invariant : List ℕ → ℕ → List ℕ → Type 0
+Invariant all total left = total + sum left ≡ sum all
+
+starts : (all : List ℕ) → Invariant all 0 all
+starts all = grind
+
+keeps : (total x : ℕ) (all rest : List ℕ)
+  → Invariant all total (x ∷ rest)
+  → Invariant all (total + x) rest
+keeps total x all rest before = grind
+
+finishes : (total : ℕ) (all : List ℕ)
+  → Invariant all total [] → total ≡ sum all
+finishes total all at-end = grind

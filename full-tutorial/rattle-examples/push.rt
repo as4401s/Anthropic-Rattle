@@ -1,0 +1,2 @@
+pub fn push(&mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }

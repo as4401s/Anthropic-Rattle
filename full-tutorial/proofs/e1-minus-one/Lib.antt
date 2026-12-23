@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ, ◌-◌, ◌<◌
+
+smaller : (n : ℕ) → n - 1 < n
+smaller n = omega

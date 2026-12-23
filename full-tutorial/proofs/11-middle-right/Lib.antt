@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌/◌, ◌≤◌, ◌<◌, ◌^◌
+
+middle-fits : (low high : ℕ)
+  → low ≤ high → high < 2 ^ 32
+  → low + (high - low) / 2 < 2 ^ 32
+middle-fits low high in-order fits = omega
+
+in-between : (low high : ℕ) → low ≤ high
+  → (low ≤ low + (high - low) / 2)
+  × (low + (high - low) / 2 ≤ high)
+in-between low high in-order = omega

@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from std.Logic use ◌⊎◌
+from std.Path use ◌≡◌
+
+zero-full-or-filled : (prompt wanted limit : ℕ)
+  → prompt ≤ limit
+  → (0 ≡ wanted) ⊎ (prompt + 0 ≡ limit)
+zero-full-or-filled prompt wanted limit room = omega

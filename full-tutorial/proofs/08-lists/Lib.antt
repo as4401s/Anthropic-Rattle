@@ -1,0 +1,20 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from native.Bool use ltb
+from native.List use length
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌, refl
+
+abbrev pub above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) =
+  cond (ltb limit x) 1 0 + above limit rest
+
+example : above 10 [ 4, 12, 30 ] ≡ 2
+example = refl
+
+at-most-all : (limit : ℕ) (xs : List ℕ)
+  → above limit xs ≤ length xs
+at-most-all limit [] = omega
+at-most-all limit (x ∷ rest) =
+  grind (at-most-all limit rest)

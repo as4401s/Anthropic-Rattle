@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌%◌
+from std.Path use ◌≡◌
+
+new-is-even : 0 % 2 ≡ 0
+new-is-even = omega
+
+add-two-stays-even : (n : ℕ) → n % 2 ≡ 0 → (n + 2) % 2 ≡ 0
+add-two-stays-even n even = omega

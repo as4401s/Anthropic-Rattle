@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.Path use ◌≡◌
+from std.Logic use ◌⊎◌
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x
+
+at-least-x : (x y : ℕ) → x ≤ larger x y
+at-least-x x y = grind
+
+one-of-them : (x y : ℕ) → (larger x y ≡ x) ⊎ (larger x y ≡ y)
+one-of-them x y = grind

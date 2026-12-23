@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+
+abbrev doubled : List ℕ → ℕ
+doubled [] = 0
+doubled (x ∷ rest) = 2 + doubled rest
+
+at-least-length : (xs : List ℕ) → length xs ≤ doubled xs
+at-least-length [] = omega
+at-least-length (x ∷ rest) = grind (at-least-length rest)

@@ -1,0 +1,23 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev granted : ℕ → ℕ → ℕ → ℕ
+granted prompt wanted limit =
+  cond (ltb wanted (limit - prompt)) wanted (limit - prompt)
+
+fits : (prompt wanted limit : ℕ) → prompt ≤ limit
+  → prompt + granted prompt wanted limit ≤ limit
+fits prompt wanted limit room = grind
+
+at-most-wanted : (prompt wanted limit : ℕ)
+  → granted prompt wanted limit ≤ wanted
+at-most-wanted prompt wanted limit = grind
+
+-- A useless function, always 0, keeps both promises too.
+zero-fits : (prompt limit : ℕ) → prompt ≤ limit
+  → prompt + 0 ≤ limit
+zero-fits prompt limit room = omega
+
+zero-at-most-wanted : (wanted : ℕ) → 0 ≤ wanted
+zero-at-most-wanted wanted = omega

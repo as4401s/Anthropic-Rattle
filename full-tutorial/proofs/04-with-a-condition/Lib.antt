@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌, ◌<◌
+
+fits-a-byte : (a b : ℕ)
+  → a ≤ 100 → b ≤ 100
+  → a + b < 256
+fits-a-byte a b a-small b-small = omega

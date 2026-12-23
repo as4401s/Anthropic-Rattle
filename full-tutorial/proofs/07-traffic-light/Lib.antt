@@ -1,0 +1,14 @@
+from std.Path use ◌≡◌, refl
+
+data Light : Type 0 where
+  red green yellow : Light
+
+next : Light → Light
+next red = green
+next green = yellow
+next yellow = red
+
+three-steps : (l : Light) → next (next (next l)) ≡ l
+three-steps red = refl
+three-steps green = refl
+three-steps yellow = refl

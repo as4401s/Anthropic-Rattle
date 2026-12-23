@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ◌+◌
+from std.Path use ◌≡◌, refl
+
+two-plus-two : 2 + 2 ≡ 4
+two-plus-two = refl
