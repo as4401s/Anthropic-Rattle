@@ -1,0 +1,11 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+// Taken from Anthropic's Rattle repository (tests/programs/separate/a), reduced to one function.
+
+// The promise is the `ensures` line: the result equals the larger of x and y.
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}

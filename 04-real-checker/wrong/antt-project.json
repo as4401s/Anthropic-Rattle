@@ -1,0 +1,11 @@
+{
+  "name": "wrong",
+  "src": ".",
+  "native-extensions": [
+    "nat"
+  ],
+  "mounts": {
+    "std": "../../rattle/antt/lib",
+    "native": "../../rattle/antt/lib/native"
+  }
+}

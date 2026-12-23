@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ, max
+from std.Path use ◌≡◌
+
+-- Claim, wrong on purpose: the larger of x and y is always y.
+larger-is-always-y : (x y : ℕ) → max x y ≡ y
+larger-is-always-y x y = omega

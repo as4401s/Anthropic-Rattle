@@ -1,0 +1,7 @@
+fn describe(c: char) -> u8 {
+    match c {
+        #[allow(unreachable_patterns)]
+        'a' => 1,
+        _ => 0,
+    }
+}

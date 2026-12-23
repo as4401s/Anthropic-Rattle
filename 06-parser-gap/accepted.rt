@@ -1,0 +1,7 @@
+fn describe(n: u8) -> u8 {
+    match n {
+        #[allow(unreachable_patterns)]
+        1 => 1,
+        _ => 0,
+    }
+}

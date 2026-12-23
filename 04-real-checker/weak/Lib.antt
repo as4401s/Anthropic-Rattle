@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+
+-- A useless function: it ignores its inputs.
+abbrev always-255 : ℕ → ℕ → ℕ
+always-255 x y = 255
+
+-- Weak promise: the result is at least x, for every x up to 255.
+keeps-the-weak-promise : (x y : ℕ) → x ≤ 255 → x ≤ always-255 x y
+keeps-the-weak-promise x y small = omega

@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ℕ, max, ◌≤◌
+
+-- Claim: x is at most the larger of x and y, for every x and every y.
+larger-is-at-least-x : (x y : ℕ) → x ≤ max x y
+larger-is-at-least-x x y = omega
