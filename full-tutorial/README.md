@@ -1,6 +1,6 @@
 # Rattle: the full tutorial
 
-Code for the one-hour video **"Rattle Full Course: Prove Your Code Is Right"**, by WhiskerBrief. It starts from zero: why proofs are useful, the Rust you need, contracts, your first proofs, lists, loops, and a small project about the token budget of an AI model.
+Code for the one-hour video **"Rattle Full Course for Beginners: Prove Your Code Is Right"**, by WhiskerBrief. It starts from zero: why proofs are useful, the Rust you need, contracts, your first proofs, lists, loops, and a small project about the token budget of an AI model.
 
 ## Set up the checker
 

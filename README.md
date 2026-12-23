@@ -2,7 +2,7 @@
 
 Code for two WhiskerBrief videos about [Rattle](https://github.com/anthropics/rattle):
 
-- **The one-hour full tutorial**, from zero to your own proofs: everything is in [`full-tutorial`](full-tutorial).
+- **The one-hour full tutorial**, "Rattle Full Course for Beginners: Prove Your Code Is Right": everything is in [`full-tutorial`](full-tutorial).
 - **The short introduction**, "Rattle: Anthropic's New Language That Proves Code": folders 01 to 06.
 
 [Rattle](https://github.com/anthropics/rattle) is a Rust-like programming language that Anthropic released on 17 December 2026 as a research preview. A function carries a promise, called a *contract*. A program called a *checker* reads a proof that the promise holds for every input.
